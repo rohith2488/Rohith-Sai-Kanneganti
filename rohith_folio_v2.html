@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Rohith Sai Kanneganti — Semiconductor & AI Hardware Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Syne:wght@400;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0B0E14;--surface:#111520;--border:#1E2435;
+  --accent:#4DFFC3;--accent2:#6B8CFF;--accent3:#FF7B72;
+  --text:#E4E8F0;--muted:#6B7385;--label:#9BA5BB;
+  --mono:'IBM Plex Mono',monospace;--display:'Syne',sans-serif;--body:'Inter',sans-serif;
+}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:14px;line-height:1.6;min-height:100vh;}
+
+/* ── COPYABLE ── */
+.c{position:relative;cursor:pointer;border-radius:4px;transition:background .12s,outline .12s;outline:1px solid transparent;}
+.c:hover{background:rgba(77,255,195,.08);outline:1px solid rgba(77,255,195,.28);}
+.c:hover::after{content:'⎘';position:absolute;top:2px;right:4px;font-size:10px;color:var(--accent);opacity:.8;pointer-events:none;line-height:1;}
+.c.flash{background:rgba(77,255,195,.16);outline:1px solid var(--accent);}
+span.c{display:inline-block;padding:1px 4px;}
+div.c,li.c{display:block;padding:2px 6px;}
+
+/* ── ROLE TAGS ── */
+.rtag{display:inline-block;font-family:var(--mono);font-size:9px;font-weight:500;letter-spacing:.06em;padding:1px 6px;border-radius:3px;margin-right:6px;vertical-align:middle;}
+.rtag-ai{background:rgba(77,255,195,.1);color:var(--accent);border:1px solid rgba(77,255,195,.3);}
+.rtag-tcad{background:rgba(107,140,255,.1);color:var(--accent2);border:1px solid rgba(107,140,255,.3);}
+.rtag-rtl{background:rgba(255,123,114,.1);color:var(--accent3);border:1px solid rgba(255,123,114,.3);}
+
+/* ── HEADER ── */
+header{border-bottom:1px solid var(--border);padding:52px 64px 38px;position:relative;overflow:hidden;}
+header::before{content:'';position:absolute;top:-80px;right:-80px;width:400px;height:400px;background:radial-gradient(circle,rgba(77,255,195,.07) 0%,transparent 70%);pointer-events:none;}
+header::after{content:'';position:absolute;bottom:-60px;left:200px;width:300px;height:300px;background:radial-gradient(circle,rgba(107,140,255,.05) 0%,transparent 70%);pointer-events:none;}
+.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;}
+h1{font-family:var(--display);font-size:clamp(36px,5vw,64px);font-weight:800;line-height:1;letter-spacing:-.02em;color:#fff;}
+.tagline{font-family:var(--display);font-size:clamp(12px,1.3vw,14px);color:var(--label);margin-top:10px;letter-spacing:.02em;}
+
+.contact-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:8px 14px;cursor:pointer;user-select:none;transition:border-color .15s,background .15s;}
+.chip:hover{border-color:var(--accent);background:#141921;}
+.chip.flash{border-color:var(--accent);background:rgba(77,255,195,.08);}
+.chip-label{font-family:var(--mono);font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;}
+.chip-value{font-family:var(--mono);font-size:12px;color:var(--text);}
+.chip-icon{font-size:11px;color:var(--muted);transition:color .15s;}
+.chip:hover .chip-icon{color:var(--accent);}
+
+/* ── LAYOUT ── */
+.grid{display:grid;grid-template-columns:292px 1fr;min-height:calc(100vh - 230px);}
+aside{border-right:1px solid var(--border);padding:36px 26px;display:flex;flex-direction:column;gap:34px;}
+main{padding:36px 44px;}
+
+/* ── SIDEBAR ── */
+.sb-head{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;padding-bottom:7px;border-bottom:1px solid var(--border);}
+
+.edu-block{margin-bottom:14px;}
+.edu-degree{font-size:12px;font-weight:500;color:var(--text);line-height:1.4;}
+.edu-school{font-family:var(--mono);font-size:11px;color:var(--accent);margin-top:3px;}
+.edu-meta{font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:2px;}
+.edu-courses{font-size:10px;color:var(--muted);margin-top:6px;line-height:1.5;padding:5px 7px;border-left:2px solid var(--border);border-radius:0 3px 3px 0;}
+
+.skill-group{margin-bottom:16px;}
+.skill-group-label{font-size:10px;color:var(--muted);font-weight:500;margin-bottom:7px;text-transform:uppercase;letter-spacing:.08em;}
+.skill-tags{display:flex;flex-wrap:wrap;gap:4px;}
+.tag{font-family:var(--mono);font-size:10px;background:var(--border);color:var(--label);padding:3px 8px;border-radius:3px;border:1px solid transparent;cursor:pointer;user-select:none;transition:border-color .12s,color .12s,background .12s;}
+.tag:hover{border-color:var(--accent2);color:var(--accent2);background:rgba(107,140,255,.08);}
+.tag.flash{border-color:var(--accent);color:var(--accent);background:rgba(77,255,195,.1);}
+.tag-ai{border-color:rgba(77,255,195,.18);color:var(--accent);}
+.tag-ai:hover{border-color:var(--accent);background:rgba(77,255,195,.1);}
+
+.pub-item{border-left:2px solid var(--border);padding:4px 4px 4px 12px;margin-bottom:12px;cursor:pointer;border-radius:0 4px 4px 0;transition:border-color .15s,background .15s;}
+.pub-item:hover{border-color:var(--accent2);background:rgba(107,140,255,.05);}
+.pub-item.flash{border-color:var(--accent);background:rgba(77,255,195,.07);}
+.pub-title{font-size:11px;color:var(--label);line-height:1.4;}
+.pub-source{font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:2px;}
+.pub-doi{font-family:var(--mono);font-size:9px;color:var(--accent2);margin-top:2px;}
+
+.l-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;cursor:pointer;border-radius:4px;padding:4px 5px;transition:background .12s;}
+.l-item:hover{background:rgba(77,255,195,.06);}
+.l-item.flash{background:rgba(77,255,195,.12);}
+.l-dot{width:6px;height:6px;border-radius:50%;background:var(--accent2);margin-top:7px;flex-shrink:0;}
+.l-role{font-size:12px;color:var(--label);line-height:1.4;}
+.l-years{font-family:var(--mono);font-size:10px;color:var(--muted);}
+
+/* ── MAIN ── */
+.section{margin-bottom:46px;}
+.section-header{display:flex;align-items:center;gap:14px;margin-bottom:18px;}
+.section-header h2{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);}
+.section-header::after{content:'';flex:1;height:1px;background:var(--border);}
+
+.summary-box{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:18px 20px;font-size:13px;color:var(--label);line-height:1.65;cursor:pointer;transition:border-color .15s,background .15s;}
+.summary-box:hover{border-color:rgba(77,255,195,.25);background:#131823;}
+.summary-box.flash{border-color:var(--accent);background:rgba(77,255,195,.05);}
+.summary-box:hover::after{content:'⎘ click to copy';position:absolute;bottom:10px;right:14px;font-family:var(--mono);font-size:9px;color:var(--accent);opacity:.7;}
+
+.exp-card{border:1px solid var(--border);border-radius:8px;padding:20px 22px;margin-bottom:14px;background:var(--surface);position:relative;overflow:hidden;transition:border-color .2s;}
+.exp-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(180deg,var(--accent),transparent);opacity:0;transition:opacity .2s;}
+.exp-card:hover{border-color:rgba(77,255,195,.2);}
+.exp-card:hover::before{opacity:1;}
+
+.exp-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:2px;}
+.exp-role{font-family:var(--display);font-size:14px;font-weight:700;color:#fff;padding:2px 5px;border-radius:3px;}
+.exp-date{font-family:var(--mono);font-size:10px;color:var(--muted);white-space:nowrap;padding:2px 5px;border-radius:3px;}
+.exp-org{font-family:var(--mono);font-size:11px;color:var(--accent2);margin-bottom:12px;padding:2px 5px;border-radius:3px;display:inline-block;}
+
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:6px;}
+.exp-bullets li.c{padding:4px 6px 4px 20px;font-size:13px;color:var(--label);line-height:1.55;border-radius:4px;position:relative;}
+.exp-bullets li.c::before{content:'›';position:absolute;left:6px;color:var(--accent);font-weight:700;}
+.exp-bullets li.c:hover::after{right:6px;top:4px;}
+
+.project-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:14px;}
+.proj-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:18px;transition:border-color .2s,transform .2s;}
+.proj-card:hover{border-color:rgba(107,140,255,.35);transform:translateY(-2px);}
+.proj-name{font-family:var(--display);font-size:13px;font-weight:700;color:#fff;margin-bottom:3px;line-height:1.3;padding:2px 4px;border-radius:3px;display:block;}
+.proj-org{font-family:var(--mono);font-size:10px;color:var(--muted);margin-bottom:10px;padding:2px 4px;border-radius:3px;display:block;}
+.proj-bullets{list-style:none;display:flex;flex-direction:column;gap:5px;margin-bottom:8px;}
+.proj-bullets li.c{padding:3px 5px 3px 16px;font-size:11px;color:var(--label);line-height:1.5;position:relative;border-radius:3px;}
+.proj-bullets li.c::before{content:'›';position:absolute;left:4px;color:var(--accent2);font-weight:700;}
+.proj-bullets li.c:hover::after{right:4px;top:3px;}
+.proj-stat{display:inline-block;margin-top:6px;font-family:var(--mono);font-size:10px;color:var(--accent);background:rgba(77,255,195,.06);border:1px solid rgba(77,255,195,.2);padding:2px 8px;border-radius:3px;cursor:pointer;transition:background .12s,border-color .12s;user-select:none;}
+.proj-stat:hover{background:rgba(77,255,195,.14);border-color:var(--accent);}
+.proj-stat.flash{background:rgba(77,255,195,.2);border-color:var(--accent);}
+
+.target-group{margin-bottom:14px;}
+.target-cat{font-family:var(--mono);font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px;}
+.target-roles{display:flex;flex-wrap:wrap;gap:5px;}
+.trole{font-family:var(--mono);font-size:10px;background:rgba(107,140,255,.08);color:var(--accent2);border:1px solid rgba(107,140,255,.2);padding:3px 9px;border-radius:3px;cursor:pointer;user-select:none;transition:background .12s,border-color .12s;}
+.trole:hover{background:rgba(107,140,255,.15);border-color:var(--accent2);}
+.trole.flash{background:rgba(77,255,195,.12);border-color:var(--accent);color:var(--accent);}
+
+.toast{position:fixed;bottom:40px;right:24px;background:var(--accent);color:#0B0E14;font-family:var(--mono);font-size:11px;font-weight:500;padding:9px 16px;border-radius:6px;opacity:0;transform:translateY(8px);transition:opacity .18s,transform .18s;pointer-events:none;z-index:999;max-width:320px;word-break:break-all;}
+.toast.show{opacity:1;transform:translateY(0);}
+.hint{position:fixed;bottom:0;left:0;right:0;text-align:center;padding:6px;font-family:var(--mono);font-size:9px;color:var(--muted);background:rgba(11,14,20,.92);border-top:1px solid var(--border);letter-spacing:.1em;z-index:50;}
+
+@media(max-width:780px){
+  header{padding:32px 20px 24px;}
+  .grid{grid-template-columns:1fr;}
+  aside{border-right:none;border-bottom:1px solid var(--border);}
+  main{padding:28px 20px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">Semiconductor · AI Hardware · TCAD · VLSI</p>
+  <h1 class="c" onclick="cp(this,'Rohith Sai Kanneganti')">Rohith Sai<br>Kanneganti</h1>
+  <p class="tagline c" onclick="cp(this,'Semiconductor & AI Hardware Engineer | TCAD Simulation | VLSI Design | AI Accelerator Systems')">Semiconductor &amp; AI Hardware Engineer &nbsp;/&nbsp; TCAD Simulation &nbsp;/&nbsp; VLSI Design &nbsp;/&nbsp; AI Accelerator Systems</p>
+  <div class="contact-strip">
+    <div class="chip" onclick="cpChip(this,'(219) 368-2047')">
+      <span class="chip-label">Phone</span><span class="chip-value">(219) 368-2047</span><span class="chip-icon">⎘</span>
+    </div>
+    <div class="chip" onclick="cpChip(this,'rohithsaik2488@gmail.com')">
+      <span class="chip-label">Email</span><span class="chip-value">rohithsaik2488@gmail.com</span><span class="chip-icon">⎘</span>
+    </div>
+    <div class="chip" onclick="cpChip(this,'2145 Tanglewood Pl Apt 2A, Hammond, IN 46323')">
+      <span class="chip-label">Address</span><span class="chip-value">2145 Tanglewood Pl Apt 2A, Hammond, IN 46323</span><span class="chip-icon">⎘</span>
+    </div>
+    <div class="chip" onclick="cpChip(this,'Hammond, IN, USA · Open to Relocation')">
+      <span class="chip-label">Location</span><span class="chip-value">Hammond, IN · Open to Relocation</span><span class="chip-icon">⎘</span>
+    </div>
+  </div>
+</header>
+
+<div class="grid">
+<aside>
+
+  <div>
+    <div class="sb-head">Education</div>
+    <div class="edu-block">
+      <div class="edu-degree c" onclick="cp(this,'M.S. Electrical & Computer Engineering')">M.S. Electrical &amp; Computer Engineering</div>
+      <div class="edu-school c" onclick="cp(this,'Purdue University Northwest, Hammond, IN')">Purdue University Northwest</div>
+      <div class="edu-meta c" onclick="cp(this,'GPA 3.5 · May 2026 · Hammond, IN')">GPA 3.5 &nbsp;·&nbsp; May 2026 &nbsp;·&nbsp; Hammond, IN</div>
+      <div class="edu-courses c" onclick="cp(this,'Relevant Coursework: Advanced VLSI Design, Semiconductor Device Physics, Nanofabrication, Machine Learning, Signal Processing, AI Hardware Architectures')">Coursework: Advanced VLSI Design, Semiconductor Device Physics, Nanofabrication, Machine Learning, Signal Processing, AI Hardware Architectures</div>
+    </div>
+    <div class="edu-block">
+      <div class="edu-degree c" onclick="cp(this,'B.Tech Electronics & Communication Engineering')">B.Tech Electronics &amp; Communication Engineering</div>
+      <div class="edu-school c" onclick="cp(this,'KL University, India')">KL University, India</div>
+      <div class="edu-meta c" onclick="cp(this,'GPA 3.6 · May 2024')">GPA 3.6 &nbsp;·&nbsp; May 2024</div>
+    </div>
+  </div>
+
+  <div>
+    <div class="sb-head">Core Technical Competencies</div>
+    <div class="skill-group">
+      <div class="skill-group-label" style="color:var(--accent)">AI / ML</div>
+      <div class="skill-tags">
+        <span class="tag tag-ai" onclick="cpTag(this)">Python</span>
+        <span class="tag tag-ai" onclick="cpTag(this)">scikit-learn</span>
+        <span class="tag tag-ai" onclick="cpTag(this)">TensorFlow</span>
+        <span class="tag tag-ai" onclick="cpTag(this)">PyTorch</span>
+        <span class="tag tag-ai" onclick="cpTag(this)">LLM Prompt Engineering</span>
+        <span class="tag tag-ai" onclick="cpTag(this)">Claude API</span>
+        <span class="tag tag-ai" onclick="cpTag(this)">OpenAI API</span>
+        <span class="tag tag-ai" onclick="cpTag(this)">Feature Engineering</span>
+        <span class="tag tag-ai" onclick="cpTag(this)">Neural Networks</span>
+        <span class="tag tag-ai" onclick="cpTag(this)">Model Inference Pipelines</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-label" style="color:var(--accent2)">Device Simulation</div>
+      <div class="skill-tags">
+        <span class="tag" onclick="cpTag(this)">SILVACO TCAD</span>
+        <span class="tag" onclick="cpTag(this)">SPICE</span>
+        <span class="tag" onclick="cpTag(this)">FinFET</span>
+        <span class="tag" onclick="cpTag(this)">GAA FET</span>
+        <span class="tag" onclick="cpTag(this)">SOI FET</span>
+        <span class="tag" onclick="cpTag(this)">Junctionless MOSFET</span>
+        <span class="tag" onclick="cpTag(this)">Spin FET</span>
+        <span class="tag" onclick="cpTag(this)">High-k Dielectrics</span>
+        <span class="tag" onclick="cpTag(this)">SCE Reduction</span>
+        <span class="tag" onclick="cpTag(this)">I-V Characterization</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-label">Semiconductor Fab</div>
+      <div class="skill-tags">
+        <span class="tag" onclick="cpTag(this)">Photolithography</span>
+        <span class="tag" onclick="cpTag(this)">CVD</span>
+        <span class="tag" onclick="cpTag(this)">PVD</span>
+        <span class="tag" onclick="cpTag(this)">Dry/Wet Etching</span>
+        <span class="tag" onclick="cpTag(this)">CMP</span>
+        <span class="tag" onclick="cpTag(this)">Metrology</span>
+        <span class="tag" onclick="cpTag(this)">Yield Analysis</span>
+        <span class="tag" onclick="cpTag(this)">Process Integration</span>
+        <span class="tag" onclick="cpTag(this)">Device Characterization</span>
+        <span class="tag" onclick="cpTag(this)">Cleanroom Protocols</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-label" style="color:var(--accent3)">RTL / VLSI</div>
+      <div class="skill-tags">
+        <span class="tag" onclick="cpTag(this)">SystemVerilog</span>
+        <span class="tag" onclick="cpTag(this)">Verilog HDL</span>
+        <span class="tag" onclick="cpTag(this)">FPGA</span>
+        <span class="tag" onclick="cpTag(this)">RTL Synthesis</span>
+        <span class="tag" onclick="cpTag(this)">DRC/LVS</span>
+        <span class="tag" onclick="cpTag(this)">Testbench Verification</span>
+        <span class="tag" onclick="cpTag(this)">PPA Optimization</span>
+        <span class="tag" onclick="cpTag(this)">Cadence</span>
+        <span class="tag" onclick="cpTag(this)">Synopsys</span>
+        <span class="tag" onclick="cpTag(this)">Xilinx ISE</span>
+        <span class="tag" onclick="cpTag(this)">ModelSim</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-label">Signal Processing</div>
+      <div class="skill-tags">
+        <span class="tag" onclick="cpTag(this)">MATLAB</span>
+        <span class="tag" onclick="cpTag(this)">EEG Signal Processing</span>
+        <span class="tag" onclick="cpTag(this)">DAQ Systems</span>
+        <span class="tag" onclick="cpTag(this)">Brain-Computer Interface</span>
+        <span class="tag" onclick="cpTag(this)">Spectral Analysis</span>
+        <span class="tag" onclick="cpTag(this)">ICA</span>
+        <span class="tag" onclick="cpTag(this)">Affective Computing</span>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="sb-head">Publications (5)</div>
+    <div class="pub-item" onclick="cp(this,'Kanneganti, R.S. DM-DG-JL-MOSFET with High-K Gate Stacking. Springer, 2025. DOI: 10.1007/978-981-96-3758-4_7')">
+      <div class="pub-title">DM-DG-JL-MOSFET with High-K Gate Stacking</div>
+      <div class="pub-source">Springer · 2025</div>
+      <div class="pub-doi">10.1007/978-981-96-3758-4_7</div>
+    </div>
+    <div class="pub-item" onclick="cp(this,'Kanneganti, R.S. High-k Gate All Around FinFET Performance Analysis. IJE, 2024. DOI: 10.5829/ije.2024.37.03c.04')">
+      <div class="pub-title">High-k Gate All Around FinFET Performance Analysis</div>
+      <div class="pub-source">IJE · 2024</div>
+      <div class="pub-doi">10.5829/ije.2024.37.03c.04</div>
+    </div>
+    <div class="pub-item" onclick="cp(this,'Kanneganti, R.S. Fully & Partially Depleted SOI FET Device Analysis. Microsystem Technologies, Springer, 2024. DOI: 10.1007/s00542-024-05709-9')">
+      <div class="pub-title">Fully &amp; Partially Depleted SOI FET Device Analysis</div>
+      <div class="pub-source">Microsystem Technologies, Springer · 2024</div>
+      <div class="pub-doi">10.1007/s00542-024-05709-9</div>
+    </div>
+    <div class="pub-item" onclick="cp(this,'Kanneganti, R.S. Spin FET for Steep Switching Behavior. Springer, 2024. DOI: 10.1007/978-981-97-4623-1_13')">
+      <div class="pub-title">Spin FET for Steep Switching Behavior</div>
+      <div class="pub-source">Springer · 2024</div>
+      <div class="pub-doi">10.1007/978-981-97-4623-1_13</div>
+    </div>
+    <div class="pub-item" onclick="cp(this,'Kanneganti, R.S. GAA FET Based 6T SRAM — Device-Circuit Co-Optimization Framework. IJERT, Vol. 12, Issue 02, 2023')">
+      <div class="pub-title">GAA FET Based 6T SRAM — Device-Circuit Co-Optimization</div>
+      <div class="pub-source">IJERT Vol. 12, Issue 02 · 2023</div>
+    </div>
+  </div>
+
+  <div>
+    <div class="sb-head">Leadership &amp; Affiliations</div>
+    <div class="l-item" onclick="cpLead(this,'Secretary, IEEE Nanotechnology Chapter — KL University | 2021–2024')">
+      <div class="l-dot"></div>
+      <div><div class="l-role">Secretary, IEEE Nanotechnology Chapter — KL University</div><div class="l-years">2021 – 2024</div></div>
+    </div>
+    <div class="l-item" onclick="cpLead(this,'Head, Management Student Body, ECE Department — KL University | 2022–2024')">
+      <div class="l-dot"></div>
+      <div><div class="l-role">Head, Management Student Body, ECE Dept — KL University</div><div class="l-years">2022 – 2024</div></div>
+    </div>
+    <div class="l-item" onclick="cpLead(this,'Member, Open Source Software Group (SWECHA) — KL University | 2020–2024')">
+      <div class="l-dot"></div>
+      <div><div class="l-role">Member, Open Source Software Group (SWECHA) — KL University</div><div class="l-years">2020 – 2024</div></div>
+    </div>
+  </div>
+
+</aside>
+
+<main>
+
+  <!-- SUMMARY -->
+  <div class="section">
+    <div class="section-header"><h2>Professional Summary</h2></div>
+    <div class="summary-box c" onclick="cp(this,'M.S. ECE graduate (Purdue University Northwest, GPA 3.5, May 2026) with 3+ years of experience spanning semiconductor device simulation, AI/ML integration, and VLSI design. Specialized in SILVACO TCAD simulation of FinFET, GAA FET, SOI, Junctionless MOSFET, and Spin FET at sub-10 nm nodes — architectures at the foundation of AI accelerator hardware. Applied ML engineer with hands-on experience using Python, scikit-learn, TensorFlow, and PyTorch for signal classification and neural inference pipelines. Cleanroom fabrication experience from IIT Bombay; 5 peer-reviewed publications. Targeting AI hardware engineering and silicon engineering roles at AI accelerator companies.')">
+      M.S. ECE graduate (Purdue University Northwest, GPA 3.5, May 2026) with 3+ years of experience spanning semiconductor device simulation, AI/ML integration, and VLSI design. Specialized in SILVACO TCAD simulation of FinFET, GAA FET, SOI, Junctionless MOSFET, and Spin FET at sub-10 nm nodes — architectures at the foundation of AI accelerator hardware. Applied ML engineer with hands-on experience using Python, scikit-learn, TensorFlow, and PyTorch for signal classification and neural inference pipelines. Cleanroom fabrication experience from IIT Bombay; 5 peer-reviewed publications. Targeting AI hardware engineering and silicon engineering roles at AI accelerator companies.
+    </div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <div class="section">
+    <div class="section-header"><h2>Professional Experience</h2></div>
+
+    <div class="exp-card">
+      <div class="exp-top">
+        <div class="exp-role c" onclick="cp(this,'Electrical Engineering Research Assistant')">Electrical Engineering Research Assistant</div>
+        <div class="exp-date c" onclick="cp(this,'Jan 2025 – May 2026')">Jan 2025 – May 2026</div>
+      </div>
+      <div class="exp-org c" onclick="cp(this,'Purdue University Northwest — Hammond, IN')">Purdue University Northwest — Hammond, IN</div>
+      <ul class="exp-bullets">
+        <li class="c" onclick="cp(this,'[AI/ML] Engineered 15+ MATLAB/Python scripts for signal processing and control systems experiments, reducing setup time by 30% and eliminating manual errors for 100+ undergraduate students per semester.')"><span class="rtag rtag-ai">AI/ML</span>Engineered 15+ MATLAB/Python scripts for signal processing and control systems experiments, reducing setup time by 30% and eliminating manual errors for 100+ undergraduate students per semester.</li>
+        <li class="c" onclick="cp(this,'Integrated DAQ systems and multi-channel sensor arrays with MATLAB/LabVIEW environments; automated data logging and validation pipelines for 8+ lab modules, improving throughput by 25%.')">Integrated DAQ systems and multi-channel sensor arrays with MATLAB/LabVIEW environments; automated data logging and validation pipelines for 8+ lab modules, improving throughput by 25%.</li>
+        <li class="c" onclick="cp(this,'Applied ML-based feature extraction and classification to experimental data pipelines, bridging hardware signal acquisition with software inference — a workflow directly applicable to AI accelerator silicon validation.')">Applied ML-based feature extraction and classification to experimental data pipelines, bridging hardware signal acquisition with software inference — directly applicable to AI accelerator silicon validation.</li>
+        <li class="c" onclick="cp(this,'Redesigned 3 lab experiments with faculty incorporating real-world signal acquisition and simulation models, aligning curriculum with semiconductor and AI hardware industry practices.')">Redesigned 3 lab experiments with faculty incorporating real-world signal acquisition and simulation models, aligning curriculum with semiconductor and AI hardware industry practices.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-top">
+        <div class="exp-role c" onclick="cp(this,'Semiconductor Device Engineer (Research)')">Semiconductor Device Engineer (Research)</div>
+        <div class="exp-date c" onclick="cp(this,'Jun 2023 – Mar 2024')">Jun 2023 – Mar 2024</div>
+      </div>
+      <div class="exp-org c" onclick="cp(this,'KL University — MEMS & Nanoelectronics Lab, India')">KL University — MEMS &amp; Nanoelectronics Lab, India</div>
+      <ul class="exp-bullets">
+        <li class="c" onclick="cp(this,'[TCAD] Designed and simulated 5+ nanoscale transistor architectures — DM-DG-JL-MOSFET, High-k FinFET, PDSOI, FDSOI, and Spin FET — in SILVACO TCAD; achieved 35% switching improvement and 20% SCE reduction via gate oxide stack and high-k dielectric engineering.')"><span class="rtag rtag-tcad">TCAD</span>Designed and simulated 5+ nanoscale transistor architectures — DM-DG-JL-MOSFET, High-k FinFET, PDSOI, FDSOI, and Spin FET — in SILVACO TCAD; achieved 35% switching improvement and 20% SCE reduction via gate oxide stack and high-k dielectric engineering.</li>
+        <li class="c" onclick="cp(this,'Optimized critical device parameters — ION/IOFF ratio, subthreshold slope, threshold voltage, and electric field distribution — through systematic doping tuning and work function engineering; directly applicable to power-efficient AI accelerator transistor design.')">Optimized critical device parameters — ION/IOFF ratio, subthreshold slope, threshold voltage, and electric field distribution — through systematic doping tuning and work function engineering; directly applicable to power-efficient AI accelerator transistor design.</li>
+        <li class="c" onclick="cp(this,'Conducted DC and RF characterization of fully and partially depleted SOI devices; produced 3 optimized IC device structures; authored 5 peer-reviewed publications in Springer and IJERT on FinFET, GAA FET, SOI, and Spin FET architectures.')">Conducted DC and RF characterization of fully and partially depleted SOI devices; produced 3 optimized IC device structures; authored 5 peer-reviewed publications in Springer and IJERT on FinFET, GAA FET, SOI, and Spin FET architectures.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-top">
+        <div class="exp-role c" onclick="cp(this,'VLSI Design & Semiconductor Fabrication Intern')">VLSI Design &amp; Semiconductor Fabrication Intern</div>
+        <div class="exp-date c" onclick="cp(this,'Mar 2022 – May 2023')">Mar 2022 – May 2023</div>
+      </div>
+      <div class="exp-org c" onclick="cp(this,'IIT Bombay — Mumbai, India')">IIT Bombay — Mumbai, India</div>
+      <ul class="exp-bullets">
+        <li class="c" onclick="cp(this,'[RTL] Designed a fully pipelined 16-bit RISC processor and UART controller in SystemVerilog; built comprehensive testbenches achieving 100% functional simulation accuracy across all edge cases.')"><span class="rtag rtag-rtl">RTL</span>Designed a fully pipelined 16-bit RISC processor and UART controller in SystemVerilog; built comprehensive testbenches achieving 100% functional simulation accuracy across all edge cases.</li>
+        <li class="c" onclick="cp(this,'Performed RTL-level PPA optimization reducing critical path delay via logic depth restructuring and pipeline staging; executed photolithography, CVD/PVD, and dry/wet etching under cleanroom protocols, achieving 15% reduction in sub-micron feature variation.')">Performed RTL-level PPA optimization reducing critical path delay via logic depth restructuring and pipeline staging; executed photolithography, CVD/PVD, and dry/wet etching under cleanroom protocols, achieving 15% reduction in sub-micron feature variation.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="section">
+    <div class="section-header"><h2>Key Projects</h2></div>
+    <div class="project-grid">
+
+      <div class="proj-card">
+        <span class="proj-name c" onclick="cp(this,'AI-Powered EEG Emotion Classification — Brain-Computer Interface')">AI-Powered EEG Emotion Classification</span>
+        <span class="proj-org c" onclick="cp(this,'Brain-Computer Interface · Purdue University Northwest')">Brain-Computer Interface · Purdue University Northwest</span>
+        <ul class="proj-bullets">
+          <li class="c" onclick="cp(this,'[AI/ML] Built an end-to-end BCI system using Python (scikit-learn, TensorFlow) for real-time emotion classification: EEG acquisition → ICA artifact removal → spectral feature extraction (alpha/beta/theta bands) → ML classifier training across 20+ participants.')"><span class="rtag rtag-ai">AI/ML</span>End-to-end BCI in Python (scikit-learn, TensorFlow): EEG → ICA → spectral features → ML classifier, 20+ participants.</li>
+          <li class="c" onclick="cp(this,'Achieved 85%+ classification accuracy; applied LLM prompt engineering (Claude API) to auto-generate structured EEG analysis reports, demonstrating practical integration of generative AI into hardware-adjacent research pipelines.')">85%+ accuracy; used Claude API to auto-generate structured EEG reports — generative AI in hardware research pipelines.</li>
+          <li class="c" onclick="cp(this,'Full pipeline mirrors AI accelerator silicon validation workflows: sensor data → signal conditioning → model inference → structured output — directly transferable to silicon bring-up and characterization roles.')">Pipeline mirrors AI accelerator validation: sensor → conditioning → inference → output — transferable to silicon bring-up roles.</li>
+        </ul>
+        <span class="proj-stat" onclick="cpTag(this)">85%+ classification accuracy</span>
+      </div>
+
+      <div class="proj-card">
+        <span class="proj-name c" onclick="cp(this,'Advanced Nanoscale Transistor Design & Simulation — AI Accelerator Foundations')">Advanced Nanoscale Transistor Simulation</span>
+        <span class="proj-org c" onclick="cp(this,'KL University · SILVACO TCAD · AI Accelerator Foundations')">KL University · SILVACO TCAD · AI Accelerator Foundations</span>
+        <ul class="proj-bullets">
+          <li class="c" onclick="cp(this,'[TCAD] Simulated FinFET, GAA FET, PDSOI, FDSOI, and Spin FET in SILVACO TCAD — transistor architectures at the core of modern AI accelerator and GPU chips; achieved 35% switching efficiency gain and 30% carrier mobility improvement.')"><span class="rtag rtag-tcad">TCAD</span>Simulated FinFET, GAA FET, PDSOI, FDSOI, Spin FET — core AI accelerator/GPU architectures; 35% switching gain, 30% mobility improvement.</li>
+          <li class="c" onclick="cp(this,'Performed ML-assisted parametric sweeps using Python/NumPy on gate length, oxide thickness, doping, and work function to automate threshold voltage roll-off characterization across process nodes; results published in 3 Springer papers.')">ML-assisted parametric sweeps in Python/NumPy to automate Vth roll-off characterization; results published in 3 Springer papers.</li>
+        </ul>
+        <span class="proj-stat" onclick="cpTag(this)">3 Springer publications</span>
+      </div>
+
+      <div class="proj-card">
+        <span class="proj-name c" onclick="cp(this,'GAA FET-Based 6T SRAM Cell Design')">GAA FET-Based 6T SRAM Cell Design</span>
+        <span class="proj-org c" onclick="cp(this,'KL University · Published in IJERT')">KL University · Published in IJERT</span>
+        <ul class="proj-bullets">
+          <li class="c" onclick="cp(this,'Designed 6T SRAM cell using GAA FET technology — the memory architecture in next-gen AI accelerator on-chip caches; evaluated SNM, access delay, and power across supply voltages and temperatures.')">6T SRAM using GAA FET — next-gen AI accelerator on-chip cache; evaluated SNM, access delay, and power across voltages/temps.</li>
+          <li class="c" onclick="cp(this,'Identified 18% SNM improvement over FinFET-based SRAM at equivalent leakage budgets — published in IJERT.')">18% SNM improvement over FinFET-based SRAM at equivalent leakage — published in IJERT.</li>
+        </ul>
+        <span class="proj-stat" onclick="cpTag(this)">18% SNM improvement</span>
+      </div>
+
+      <div class="proj-card">
+        <span class="proj-name c" onclick="cp(this,'16-bit RISC Processor & AI Inference Accelerator Concepts')">16-bit RISC Processor &amp; AI Inference Accelerator</span>
+        <span class="proj-org c" onclick="cp(this,'IIT Bombay · SystemVerilog')">IIT Bombay · SystemVerilog</span>
+        <ul class="proj-bullets">
+          <li class="c" onclick="cp(this,'[RTL] Designed a fully pipelined 16-bit RISC processor in SystemVerilog with 100% testbench coverage; analyzed PPA tradeoffs applicable to custom AI inference engine design.')"><span class="rtag rtag-rtl">RTL</span>Fully pipelined 16-bit RISC processor in SystemVerilog with 100% testbench coverage.</li>
+          <li class="c" onclick="cp(this,'Analyzed PPA tradeoffs applicable to custom AI inference engine design, including pipeline staging strategies used in NPU/GPU microarchitecture.')">Analyzed PPA tradeoffs for AI inference engine design — pipeline staging strategies applicable to NPU/GPU microarchitecture.</li>
+        </ul>
+        <span class="proj-stat" onclick="cpTag(this)">100% testbench coverage</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TARGET ROLES -->
+  <div class="section">
+    <div class="section-header"><h2>Target Roles &amp; Industry Focus</h2></div>
+    <div class="target-group">
+      <div class="target-cat">AI Hardware &amp; Silicon</div>
+      <div class="target-roles">
+        <span class="trole" onclick="cpTag(this)">Silicon Engineer</span>
+        <span class="trole" onclick="cpTag(this)">AI Accelerator Design Engineer</span>
+        <span class="trole" onclick="cpTag(this)">GPU/NPU Characterization Engineer</span>
+        <span class="trole" onclick="cpTag(this)">Silicon Validation Engineer</span>
+        <span class="trole" onclick="cpTag(this)">ML Hardware Engineer</span>
+      </div>
+    </div>
+    <div class="target-group">
+      <div class="target-cat">Process &amp; Device</div>
+      <div class="target-roles">
+        <span class="trole" onclick="cpTag(this)">Device Engineer</span>
+        <span class="trole" onclick="cpTag(this)">Process Engineer</span>
+        <span class="trole" onclick="cpTag(this)">TCAD Simulation Engineer</span>
+        <span class="trole" onclick="cpTag(this)">Process Integration Engineer</span>
+        <span class="trole" onclick="cpTag(this)">Yield Engineer</span>
+        <span class="trole" onclick="cpTag(this)">Semiconductor R&D Engineer</span>
+      </div>
+    </div>
+    <div class="target-group">
+      <div class="target-cat">VLSI &amp; RTL Design</div>
+      <div class="target-roles">
+        <span class="trole" onclick="cpTag(this)">RTL Design Engineer</span>
+        <span class="trole" onclick="cpTag(this)">Physical Design Engineer</span>
+        <span class="trole" onclick="cpTag(this)">Design Verification Engineer</span>
+        <span class="trole" onclick="cpTag(this)">DFT Engineer</span>
+        <span class="trole" onclick="cpTag(this)">FPGA Design Engineer</span>
+      </div>
+    </div>
+    <div class="target-group">
+      <div class="target-cat">Target Companies</div>
+      <div class="target-roles">
+        <span class="trole" onclick="cpTag(this)">AI accelerator companies</span>
+        <span class="trole" onclick="cpTag(this)">Semiconductor foundries</span>
+        <span class="trole" onclick="cpTag(this)">Fabless chip design firms</span>
+        <span class="trole" onclick="cpTag(this)">EDA & process equipment companies</span>
+        <span class="trole" onclick="cpTag(this)">National research laboratories</span>
+      </div>
+    </div>
+  </div>
+
+</main>
+</div>
+
+<div class="hint">CLICK ANY FIELD TO COPY &nbsp;·&nbsp; HOVER TO PREVIEW &nbsp;·&nbsp; SKILL TAGS = INDIVIDUAL COPY</div>
+<div class="toast" id="toast">✓ Copied</div>
+
+<script>
+let toastTimer;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent='✓ '+msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),1700);
+}
+function flash(el){el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),900);}
+function cp(el,text){
+  navigator.clipboard.writeText(text).then(()=>{
+    flash(el);
+    showToast(text.length>52?text.slice(0,50)+'…':text);
+  });
+}
+function cpChip(el,text){
+  navigator.clipboard.writeText(text).then(()=>{
+    el.classList.add('flash');
+    setTimeout(()=>el.classList.remove('flash'),900);
+    showToast(text);
+  });
+}
+function cpTag(el){
+  const text=el.textContent.trim();
+  navigator.clipboard.writeText(text).then(()=>{
+    el.classList.add('flash');
+    setTimeout(()=>el.classList.remove('flash'),900);
+    showToast(text);
+  });
+}
+function cpLead(el,text){
+  navigator.clipboard.writeText(text).then(()=>{
+    el.classList.add('flash');
+    setTimeout(()=>el.classList.remove('flash'),900);
+    showToast(text.length>52?text.slice(0,50)+'…':text);
+  });
+}
+</script>
+</body>
+</html>
